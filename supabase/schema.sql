@@ -303,3 +303,20 @@ begin new.modificato := now(); return new; end $$;
 drop trigger if exists sincronia_modificato on public.sincronia;
 create trigger sincronia_modificato before insert or update on public.sincronia
   for each row execute function public.sincronia_modificato();
+
+-- ── Continuità tra PC e telefono: pagine, testi e chiamate che passano da un dispositivo all'altro ──
+create table if not exists public.attivita (
+  id bigserial primary key,
+  proprietario uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  da text not null default '',
+  per text,
+  tipo text not null check (tipo in ('link', 'testo', 'chiamata', 'chiama', 'nota')),
+  titolo text not null default '' check (char_length(titolo) <= 200),
+  dati jsonb not null default '{}'::jsonb,
+  creato timestamptz not null default now()
+);
+create index if not exists attivita_creato on public.attivita (proprietario, creato);
+alter table public.attivita enable row level security;
+drop policy if exists "attivita propria" on public.attivita;
+create policy "attivita propria" on public.attivita
+  for all to authenticated using (proprietario = auth.uid()) with check (proprietario = auth.uid());

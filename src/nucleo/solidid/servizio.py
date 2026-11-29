@@ -118,6 +118,17 @@ class Servizio:
         except Exception:  # noqa: BLE001 — il servizio non deve cadere per un comando
             await self.esegui(self._segna, ident, "errore")
 
+    # ── Continuità: pagine, testi e chiamate che arrivano dal telefono ──
+    async def ciclo_continuita(self):
+        from .. import continuita
+
+        while True:
+            try:
+                await self.esegui(continuita.ricevi)
+            except Exception:  # noqa: BLE001 — senza rete si riprova al giro dopo
+                pass
+            await asyncio.sleep(4)
+
     # ── Sincronia dei dati (contatti, calendari, promemoria, note) con gli altri dispositivi ──
     async def ciclo_sincronia(self):
         from .. import sincronia
@@ -237,7 +248,7 @@ class Servizio:
             self.dispositivo = ""
         if not self.dispositivo:
             return 1   # nessuna rete o accesso scaduto: systemd riprova più tardi
-        await asyncio.gather(self.ciclo_stato(), self.ciclo_comandi(), self.tempo_reale(), self.ciclo_sincronia())
+        await asyncio.gather(self.ciclo_stato(), self.ciclo_comandi(), self.tempo_reale(), self.ciclo_sincronia(), self.ciclo_continuita())
         return 0
 
 

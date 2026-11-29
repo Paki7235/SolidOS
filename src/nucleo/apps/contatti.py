@@ -47,6 +47,11 @@ class BackendContatti(Backend):
         elif tipo == "indirizzo":
             url = "https://www.openstreetmap.org/search?query=" + urllib.parse.quote(valore)
         elif tipo == "numero":
+            # con un telefono collegato allo stesso Solid ID chiama lui (come Continuità)
+            from .. import continuita
+
+            if continuita.chiama_dal_telefono(rubrica.normalizza(valore)):
+                return
             url = "tel:" + rubrica.normalizza(valore)
         else:
             return
