@@ -119,13 +119,6 @@
   "icona": "com.github.johnfactotum.Foliate"
  },
  {
-  "id": "org.localsend.localsend_app",
-  "nome": "LocalSend",
-  "descrizione": "Invia file a qualsiasi dispositivo",
-  "origine": "flatpak",
-  "icona": "localsend"
- },
- {
   "id": "org.gnome.Chess",
   "nome": "Scacchi",
   "descrizione": "Gioco degli scacchi",

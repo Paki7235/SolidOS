@@ -16,7 +16,7 @@ installa	nucleo.installa	Installa con @OS_NAME@	system-software-install	System;	
 apri-con	nucleo.apricon	Apri con…	applications-other	Utility;	Apri file di tipo sconosciuto	si	application/octet-stream;
 linea-del-tempo	nucleo.lineadeltempo	Linea del Tempo	timeshift	System;Utility;	Torna indietro nel tempo su file e sistema	no
 condivisione	nucleo.condivisione
-condividi	nucleo.condivisione.selettore	Condividi	localsend	Utility;Network;	Invia file a telefoni e computer vicini	no
+condividi	nucleo.condivisione.selettore	Condividi	send-to	Utility;Network;	Invia file a telefoni e computer vicini	no
 spazi	nucleo.spazi
 barra	nucleo.barra	Barra Unica	system-search	Utility;	Cerca e agisci con una scorciatoia	si
 salvataggio	nucleo.salvataggio	Salvataggio	system-help	System;	Recupera file e ripara il computer	no

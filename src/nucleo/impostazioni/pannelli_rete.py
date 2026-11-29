@@ -172,7 +172,7 @@ class PannelloCondivisione(Pannello):
     titolo = T("Condivisione Vicina")
     icona = "document-send"
     gruppo = T("Connessioni")
-    chiavi = "quick share nearby localsend qr telefono iphone android invia ricevi"
+    chiavi = "quick share nearby qr telefono iphone android invia ricevi"
 
     def _servizio(self, metodo, *argomenti):
         nome = branding.nome_dbus("Condivisione1")
@@ -199,8 +199,8 @@ class PannelloCondivisione(Pannello):
             azione("scegli-cartella", T("Cambia cartella"), T("Scegli…"), file=True),
             intestazione(T("Compatibilità")),
         ]
-        nomi = {"quickshare": T("Telefoni con Quick Share"), "localsend": T("App LocalSend (telefoni e computer)"), "qr": T("Qualsiasi telefono con codice QR")}
-        for chiave in ("quickshare", "localsend", "qr"):
+        nomi = {"quickshare": T("Telefoni con Quick Share"), "qr": T("Qualsiasi telefono con codice QR")}
+        for chiave in ("quickshare", "qr"):
             disponibile, motivo = stato.get(chiave, (False, T("Servizio non avviato")))
             voci.append(info("stato-" + chiave, nomi[chiave], (T("pronto") + " · " if disponibile else T("non disponibile") + " · ") + str(motivo)))
         voci.append(azione("registro", T("Registro dei trasferimenti"), T("Apri"),

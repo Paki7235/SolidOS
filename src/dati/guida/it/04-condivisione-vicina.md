@@ -15,8 +15,7 @@ Apri **Condivisione Vicina** dal menu S (o dal centro di controllo, Super + A): 
 | Dispositivo | Come | Note |
 |---|---|---|
 | **Telefoni con Quick Share** | dal menu Condividi → **Quick Share** | telefono e computer sulla stessa rete Wi-Fi; per ricevere dal PC il telefono deve essere visibile a «Tutti» |
-| **Tutti gli altri telefoni e tablet** | **codice QR** con la fotocamera, oppure l'app LocalSend | nessuna installazione necessaria con il codice QR |
-| **Qualsiasi dispositivo con LocalSend** | app gratuita LocalSend | funziona su telefoni e computer |
+| **iPhone e tutti gli altri telefoni e tablet** | **codice QR** con la fotocamera | nessuna installazione: il file si scarica o si carica dal browser |
 | **Qualsiasi telefono** | **codice QR** | non serve installare nulla: inquadri il codice e usi il browser |
 
 ## Senza Wi-Fi in comune

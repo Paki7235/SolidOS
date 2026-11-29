@@ -306,7 +306,7 @@ Finestra {
             Pulsante { text: I18n.t("Salva e verifica la compatibilità"); onClicked: ponte.avvia("condivisione", [vis.currentValue, nomeDisp.text], "condivisione") }
             Repeater {
                 model: Object.keys(finestra.statoCondivisione)
-                Testo { Layout.fillWidth: true; text: ({ quickshare: "Quick Share", localsend: "LocalSend", qr: "QR" })[modelData] + ": " + (finestra.statoCondivisione[modelData][0] ? I18n.t("pronto") + " · " : I18n.t("non disponibile") + " · ") + finestra.statoCondivisione[modelData][1] }
+                Testo { Layout.fillWidth: true; text: ({ quickshare: "Quick Share", qr: "QR" })[modelData] + ": " + (finestra.statoCondivisione[modelData][0] ? I18n.t("pronto") + " · " : I18n.t("non disponibile") + " · ") + finestra.statoCondivisione[modelData][1] }
             }
             Item { Layout.fillHeight: true }
         }

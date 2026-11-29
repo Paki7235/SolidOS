@@ -1,4 +1,4 @@
-// «Condividi»: visibilità del computer, dispositivi vicini (Quick Share, LocalSend),
+// «Condividi»: visibilità del computer, dispositivi vicini (Quick Share),
 // codice QR (per qualsiasi telefono) e stato di ogni sistema (diagnosi).
 import QtQuick
 import QtQuick.Controls
@@ -40,7 +40,7 @@ Finestra {
     onClosing: ponte.chiama0("fermaQr")
 
     function iconaTipo(t) { return t === "computer" ? "computer" : (t === "tablet" ? "tablet" : "phone") }
-    function nomeBackend(b) { return { quickshare: "Quick Share", localsend: "LocalSend", qr: "QR" }[b] || b }
+    function nomeBackend(b) { return { quickshare: "Quick Share", qr: "QR" }[b] || b }
 
     ScrollView {
         anchors.fill: parent
@@ -92,7 +92,7 @@ Finestra {
                         color: Tema.testoSecondario; font.family: Tema.font; font.pixelSize: 12; lineHeight: 1.2
                         text: I18n.t("Sul telefono apri la foto o il file → Condividi.") + "\n"
                               + "• Quick Share: " + I18n.t("dal menu Condividi del telefono scegli questo computer (stessa rete Wi-Fi, Bluetooth acceso).") + "\n"
-                              + "• " + I18n.t("Altri telefoni") + ": " + I18n.t("usa il Codice QR qui sotto con la fotocamera, oppure l'app LocalSend.") + "\n"
+                              + "• " + I18n.t("Altri telefoni") + ": " + I18n.t("usa il Codice QR qui sotto con la fotocamera.") + "\n"
                               + I18n.t("I file arrivano nella cartella Scaricati › Ricevuti.")
                     }
                 }
@@ -118,7 +118,7 @@ Finestra {
                 ColumnLayout {
                     spacing: 8
                     BarraProgresso { Layout.fillWidth: true; indeterminate: true }
-                    Testo { secondario: true; Layout.fillWidth: true; text: I18n.t("Ricerca in corso… Sul telefono metti la ricezione su «Tutti» in Quick Share, oppure apri LocalSend sul telefono.") }
+                    Testo { secondario: true; Layout.fillWidth: true; text: I18n.t("Ricerca in corso… Sul telefono metti la ricezione su «Tutti» in Quick Share.") }
                     ListView {
                         Layout.fillWidth: true
                         Layout.fillHeight: true

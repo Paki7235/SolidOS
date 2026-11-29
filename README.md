@@ -106,8 +106,8 @@ shasum -a 256 solidos-0.1-amd64.iso
 6. Impostazioni → **Archiviazione**: collega la ISO al lettore ottico, poi avvia.
 
 In macchina virtuale la grafica usa automaticamente il rendering software. Quick Share e AirDrop
-non sono provabili in VirtualBox (servono Wi-Fi e Bluetooth reali); il codice QR e LocalSend
-funzionano se la rete della VM è in modalità **Scheda con bridge**.
+non sono provabili in VirtualBox (servono Wi-Fi e Bluetooth reali); il codice QR
+funziona se la rete della VM è in modalità **Scheda con bridge**.
 
 > Su un computer con processore ARM VirtualBox può avviare solo sistemi ARM: questa ISO x86_64
 > va provata su un PC con processore Intel/AMD oppure con QEMU (`./test-vm.sh`, emulato e lento).
