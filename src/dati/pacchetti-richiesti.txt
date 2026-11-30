@@ -10,3 +10,8 @@ espeak-ng
 python3-cryptography
 python3-qrcode
 qml6-module-qtwebchannel
+qml6-module-qtquick-pdf
+python3-xlrd
+python3-olefile
+antiword
+catdoc

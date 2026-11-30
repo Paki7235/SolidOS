@@ -39,4 +39,8 @@ qml6-module-org-kde-layershell
 qml6-module-qtmultimedia
 libqt6multimedia6
 ?qml6-module-qtquick-pdf
+?python3-xlrd
+?python3-olefile
+?antiword
+?catdoc
 ?7zip

@@ -52,6 +52,14 @@ ICONE = {
  <rect x="14" y="26" width="27" height="17" rx="2.2" fill="#4F8BFF"/>
  <path d="M23 51h9M27.5 46v5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
  <path d="M21.5 35.5h11m-3.5-3.8 3.8 3.8-3.8 3.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'''),
+    # Documenti: un foglio bianco con le righe dei tre tipi (testo, foglio, presentazione)
+    "documenti": ("#5AA2FF", "#2F6BE8", '''
+ <g transform="translate(0 0.8)" opacity="0.18"><path d="M18 12h19l9 9v31a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z" fill="#000"/></g>
+ <path d="M18 12h19l9 9v31a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z" fill="#FFFFFF"/>
+ <path d="M37 12v6a3 3 0 0 0 3 3h6Z" fill="#D6E4FF"/>
+ <rect x="20" y="27" width="20" height="4" rx="2" fill="#3B82F6"/>
+ <rect x="20" y="35" width="15" height="4" rx="2" fill="#22C55E"/>
+ <rect x="20" y="43" width="18" height="4" rx="2" fill="#F59E0B"/>'''),
     # Password: chiave bianca su viola, con la testa forata
     "password": ("#9D7BFF", "#5B33E6", '''
  <g transform="translate(0 0.8)" opacity="0.18"><circle cx="23" cy="25" r="10.5" fill="#000"/><path d="M29.5 31.5 47 49" stroke="#000" stroke-width="6" stroke-linecap="round"/></g>
