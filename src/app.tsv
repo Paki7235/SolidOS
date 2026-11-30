@@ -34,7 +34,6 @@ file	nucleo.apps.file	File	system-file-manager	System;FileManager;Utility;	Sfogl
 note	nucleo.apps.note	Note	accessories-notes	Office;Utility;	Appunti veloci, liste di cose da fare e idee	no	
 dove	nucleo.apps.dove	Dov'è	@OS_ID@-dove	Utility;Network;	Trova i tuoi dispositivi: posizione sulla mappa, fai suonare, blocca	no	
 solidid	nucleo.solidid
-mobile	nucleo.mobile	@OS_NAME@ Mobile	@OS_ID@-logo	Utility;	Anteprima dell'interfaccia per telefoni: blocco, Home, Libreria app, Centro di controllo e Personalizza	no	
 web	nucleo.apps.web	Vela	epiphany	Network;WebBrowser;	Naviga in internet: schede, preferiti, download e finestra privata	no	text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
 aggiornamento-software	nucleo.apps.aggiornamento_software	Aggiornamento software	system-software-update	Settings;System;	Nuove versioni di @OS_NAME@: cosa cambia, aggiorna e riavvia	no	
 contatti	nucleo.apps.contatti	Contatti	org.gnome.Contacts	Office;ContactManagement;	Rubrica condivisa con il telefono: numeri, email, indirizzi	no	text/vcard;text/x-vcard;

@@ -174,7 +174,26 @@ def _ascolta_chiamate() -> None:
     asyncio.run(chiamate.ascolta(in_arrivo))
 
 
+def _nascondi_app_tolte() -> None:
+    """All'accesso: nasconde le icone che su questo computer non servono (anche prima che un
+    aggiornamento le tolga dal sistema): «Installa SolidOS» fuori dalla chiavetta e SolidOS Mobile."""
+    import os
+    from pathlib import Path
+
+    ident = branding.id_os()
+    nomi = ["mobile"] + ([] if Path("/run/live/medium").is_dir() else ["installa-sistema"])
+    locali = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "applications"
+    for n in nomi:
+        if Path(f"/usr/share/applications/{ident}-{n}.desktop").exists():
+            try:
+                locali.mkdir(parents=True, exist_ok=True)
+                (locali / f"{ident}-{n}.desktop").write_text("[Desktop Entry]\nType=Application\nName=-\nHidden=true\nNoDisplay=true\n")
+            except OSError:
+                pass
+
+
 def main() -> int:
+    _nascondi_app_tolte()
     _in_sottofondo(_controlla_posta)
     _in_sottofondo(_ascolta_chiamate)
     try:

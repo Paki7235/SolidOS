@@ -63,6 +63,8 @@ def ammesso(nome: str) -> bool:
     nome = nome.lstrip("./")
     if ".." in Path(nome).parts or nome.startswith("/"):
         return False
+    if nome.endswith("-installa-sistema.desktop"):      # «Installa SolidOS» serve solo sulla chiavetta
+        return False
     return nome.startswith(CONSENTITI) and not nome.startswith(ESCLUSI)
 
 
@@ -98,6 +100,25 @@ def _pacchetti_tolti():
     if presenti:
         ambiente = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
         subprocess.run(["apt-get", "remove", "-y", "-qq", *presenti], capture_output=True, env=ambiente, timeout=900)
+
+
+def _file_tolti():
+    """Toglie i file di app che SolidOS non ha più (elenco nel pacchetto, percorsi sotto /usr con
+    {sistema} al posto del nome del sistema) e, fuori dalla chiavetta, l'icona «Installa SolidOS»."""
+    from nucleo import branding
+
+    ident = branding.id_os()
+    voci = []
+    elenco = Path("/usr/share/nucleo/file-tolti.txt")
+    if elenco.is_file():
+        voci = [r.strip().replace("{sistema}", ident) for r in elenco.read_text().splitlines() if r.strip() and not r.startswith("#")]
+    if not Path("/run/live/medium").is_dir():
+        voci.append(f"usr/share/applications/{ident}-installa-sistema.desktop")
+    for v in voci:
+        p = Path("/") / v.lstrip("/")
+        if ".." in p.parts or not str(p).startswith("/usr/") or p.is_dir():
+            continue
+        p.unlink(missing_ok=True)
 
 
 def _senza_password():
@@ -179,6 +200,7 @@ def main():
     try:
         _pacchetti_richiesti()
         _pacchetti_tolti()
+        _file_tolti()
     except (OSError, subprocess.TimeoutExpired):
         pass
     subprocess.run(["glib-compile-schemas", "/usr/share/glib-2.0/schemas"], check=False, capture_output=True)

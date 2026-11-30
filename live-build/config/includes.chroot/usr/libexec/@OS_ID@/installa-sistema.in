@@ -4,6 +4,12 @@
 # lo dice con una notifica invece di non fare nulla. Registro: /tmp/calamares.log
 LOG=/tmp/calamares.log
 pgrep -x calamares >/dev/null && exit 0
+# Solo dalla chiavetta (sessione di prova): su un computer già installato non si reinstalla da qui
+if [ ! -d /run/live/medium ]; then
+	notify-send --app-name="@OS_NAME@" --icon=@OS_ID@-logo "@OS_NAME@ è già installato" \
+		"Per reinstallarlo avvia il computer dalla chiavetta di @OS_NAME@." 2>/dev/null || true
+	exit 0
+fi
 avviso() { notify-send --app-name="@OS_NAME@" --icon=dialog-error --urgency=critical "$1" "$2" 2>/dev/null || true; }
 
 # Percorso completo dello schermo: l'amministratore non ha una cartella di runtime sua

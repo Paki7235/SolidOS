@@ -1,0 +1,4 @@
+# File che SolidOS non usa più: l'aggiornamento li toglie (percorsi sotto /usr, {sistema} = nome del sistema).
+# SolidOS Mobile sul PC (era solo l'anteprima dell'interfaccia del telefono)
+usr/share/applications/{sistema}-mobile.desktop
+usr/bin/{sistema}-mobile
