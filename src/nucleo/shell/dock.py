@@ -1,9 +1,14 @@
-"""Dati del dock: app fissate (config utente) e collegamento tra finestre e voci .desktop."""
+"""Dati del dock: app fissate (config utente) e collegamento tra finestre e voci .desktop.
+
+L'elenco delle fissate salvato non perde mai un'app solo perché in quel momento il suo file
+.desktop manca o è a metà (per esempio mentre un aggiornamento lo sta riscrivendo): l'app
+semplicemente non si mostra finché il file non torna. E un'app «non trovata» non si ricorda:
+si ricontrolla la volta dopo.
+"""
 
 from __future__ import annotations
 
 import configparser
-from functools import lru_cache
 from pathlib import Path
 
 from .. import branding
@@ -20,55 +25,80 @@ def predefinite() -> list[str]:
             f"{i}-condividi", f"{i}-monitor", f"{i}-impostazioni"]
 
 
-def fissate() -> list[str]:
+def _salvate() -> list[str]:
+    """L'elenco come è salvato (anche con app che ora non si trovano); vuoto → quelle di partenza."""
     elenco = leggi_json(config_utente("dock.json"), {}).get("fissate")
-    return [d for d in (elenco if isinstance(elenco, list) else predefinite()) if info(d)]
+    if not isinstance(elenco, list) or not elenco:
+        return predefinite()
+    return [str(d) for d in elenco]
+
+
+def fissate() -> list[str]:
+    """Le fissate da mostrare: quelle salvate di cui c'è il file .desktop."""
+    return [d for d in _salvate() if info(d)]
 
 
 def fissa(desktop: str, si: bool) -> list[str]:
-    elenco = fissate()
+    elenco = _salvate()
     if si and desktop not in elenco and info(desktop):
         elenco.append(desktop)
     if not si and desktop in elenco:
         elenco.remove(desktop)
     scrivi_json(config_utente("dock.json"), {"fissate": elenco})
-    return elenco
+    return fissate()
 
 
 def ordina(ordine: list[str]) -> list[str]:
-    """Salva l'ordine delle app fissate; un'app aperta trascinata tra le fissate viene fissata."""
-    elenco = [d for d in ordine if info(d)]
-    scrivi_json(config_utente("dock.json"), {"fissate": elenco})
-    return elenco
+    """Salva l'ordine delle app fissate; un'app aperta trascinata tra le fissate viene fissata.
+    Le app salvate che ora non si vedono (file momentaneamente assente) restano in fondo."""
+    visibili = [d for d in ordine if info(d)]
+    nascoste = [d for d in _salvate() if d not in visibili and not info(d)]
+    scrivi_json(config_utente("dock.json"), {"fissate": visibili + nascoste})
+    return fissate()
 
 
-@lru_cache(maxsize=256)
+_letti: dict[str, tuple[float, dict]] = {}
+
+
 def info(desktop: str) -> dict | None:
-    """Nome e icona di una voce .desktop (senza estensione); None se non esiste."""
+    """Nome e icona di una voce .desktop (senza estensione); None se non esiste o è illeggibile.
+    Si tengono a mente solo le voci lette bene (finché il file non cambia)."""
     nome_file = desktop if desktop.endswith(".desktop") else desktop + ".desktop"
     for cartella in CARTELLE:
         percorso = cartella / nome_file
-        if not percorso.is_file():
+        try:
+            data = percorso.stat().st_mtime
+        except OSError:
             continue
+        chiave = str(percorso)
+        if chiave in _letti and _letti[chiave][0] == data:
+            return _letti[chiave][1]
         c = configparser.RawConfigParser(strict=False, interpolation=None)
         try:
             c.read(percorso, encoding="utf-8")
             voce = c["Desktop Entry"]
-        except (configparser.Error, KeyError, UnicodeDecodeError):
-            return None
-        return {"id": nome_file[:-8], "nome": voce.get("Name[it]") or voce.get("Name", desktop),
+        except (configparser.Error, KeyError, UnicodeDecodeError, OSError):
+            continue          # a metà (si sta scrivendo) o rovinato: si riprova la prossima volta
+        dati = {"id": nome_file[:-8], "nome": voce.get("Name[it]") or voce.get("Name", desktop),
                 "icona": voce.get("Icon", "application-x-executable"),
                 "wmclass": voce.get("StartupWMClass", "")}
+        _letti[chiave] = (data, dati)
+        return dati
     return None
 
 
-@lru_cache(maxsize=256)
+_per_app_id: dict[str, str] = {}
+
+
 def desktop_per_app_id(app_id: str) -> str:
-    """Trova la voce .desktop di una finestra dal suo app_id Wayland."""
+    """Trova la voce .desktop di una finestra dal suo app_id Wayland (si ricordano solo le trovate)."""
     if not app_id:
         return ""
+    if app_id in _per_app_id and info(_per_app_id[app_id]):
+        return _per_app_id[app_id]
     for candidato in (app_id, app_id.lower(), app_id.split(".")[-1].lower()):
         if info(candidato):
+            _per_app_id[app_id] = candidato
             return candidato
     for cartella in CARTELLE:
         if not cartella.is_dir():
@@ -76,6 +106,7 @@ def desktop_per_app_id(app_id: str) -> str:
         for f in cartella.glob("*.desktop"):
             dati = info(f.stem)
             if dati and dati["wmclass"] and dati["wmclass"].lower() == app_id.lower():
+                _per_app_id[app_id] = f.stem
                 return f.stem
     return ""
 

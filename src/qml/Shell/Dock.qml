@@ -92,6 +92,8 @@ Window {
     visible: Tema.stileBarra !== "windows"
 
     Timer { interval: 1500; repeat: true; running: Object.keys(dock.inAvvio).length > 0; onTriggered: dock.aggiorna() }
+    // ogni tanto si ricontrolla l'elenco: se un'app era sparita per un attimo (aggiornamento in corso) ritorna da sola
+    Timer { interval: 20000; repeat: true; running: true; onTriggered: if (dock.trascinaDa < 0) dock.aggiorna() }
 
     // Nome dell'app sotto il puntatore
     Rectangle {
